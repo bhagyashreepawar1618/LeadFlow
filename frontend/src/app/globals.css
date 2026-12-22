@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --bg-app: #f5f6f2;
+  --bg-card: #ffffff;
+  --text-main: #17261e;
+  --text-muted: #647069;
+  --brand-dark: #1b4332;
+  --brand-sage: #74a58e;
+  --accent-lavender: #eae4f7;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
