@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+  process.env.NEXT_PUBLIC_API_URL || "https://leadflow-cmvc.onrender.com/api";
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
