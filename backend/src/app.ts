@@ -15,10 +15,40 @@ import type { AuthRequest } from "./schemas/auth.schema";
 
 const app = express();
 
+const defaultOrigins = [
+  "http://localhost:3000",
+  "https://lead-flow-tau-ivory.vercel.app",
+];
+
+const envOrigins = env.CORS_ORIGIN.split(",")
+  .map((origin) => origin.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
+const allowedOrigins = Array.from(new Set([...defaultOrigins, ...envOrigins]));
+
 app.use(
   cors({
-    origin: env.CORS_ORIGIN === "*" ? "*" : env.CORS_ORIGIN.split(","),
+    origin: (origin, callback) => {
+      // Allow server-to-server requests (webhooks, curl, health checks) with no Origin header
+      if (!origin) {
+        return callback(null, true);
+      }
+
+      const normalizedOrigin = origin.replace(/\/+$/, "");
+
+      if (
+        env.CORS_ORIGIN.trim() === "*" ||
+        allowedOrigins.includes(normalizedOrigin)
+      ) {
+        return callback(null, true);
+      }
+
+      console.log("[CORS] Blocked origin:", normalizedOrigin, "Allowed:", allowedOrigins);
+      return callback(null, false);
+    },
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "x-webhook-signature"],
   }),
 );
 
